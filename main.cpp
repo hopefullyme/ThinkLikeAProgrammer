@@ -98,10 +98,113 @@ bool luhnChecksum()
     return isValid;
 }
 
+enum modeType
+{
+    UPPER,
+    LOWER,
+    PUNC
+};
+
+char decodeOneNumber(int number, modeType mode)
+{
+    char outputChar;
+    switch (mode)
+    {
+    case UPPER:
+        outputChar = number + 'A' - 1;
+        break;
+
+    case LOWER:
+        outputChar = number + 'a' - 1;
+        break;
+    case PUNC:
+        switch (number)
+        {
+        case 1:
+            outputChar = '!';
+            break;
+        case 2:
+            outputChar = '?';
+            break;
+        case 3:
+            outputChar = ',';
+            break;
+        case 4:
+            outputChar = '.';
+            break;
+        case 5:
+            outputChar = ' ';
+            break;
+        case 6:
+            outputChar = ';';
+            break;
+        case 7:
+            outputChar = '"';
+            break;
+        case 8:
+            outputChar = '\'';
+            break;
+
+            break;
+        }
+    }
+    return outputChar;
+}
+
+int readNums()
+{
+    modeType currMode = UPPER;
+    cout << "Enter a comma-separated list of numbers: ";
+    char digit;
+    do
+    {
+        digit = cin.get();
+        int number = (digit - '0');
+        digit = cin.get();
+
+        while (digit != ',' && digit != 10) // EOL
+        {
+            number *= 10;
+            number += digit - '0';
+            digit = cin.get();
+        }
+        // Use number here
+        int moddedNumber;
+        if (currMode == PUNC)
+        {
+            moddedNumber = number % 9;
+        }
+        else
+        {
+            moddedNumber = number % 27;
+        }
+        if (moddedNumber == 0)
+        {
+            switch (currMode)
+            {
+            case UPPER:
+                currMode = LOWER;
+                break;
+            case LOWER:
+                currMode = PUNC;
+                break;
+            case PUNC:
+                currMode = UPPER;
+                break;
+            }
+            continue;
+        }
+        cout << decodeOneNumber(moddedNumber, currMode);
+
+    } while (digit != 10);
+    cout << "\n";
+    return 0;
+}
+
 int main()
 {
 
-    luhnChecksum();
+    readNums();
 
     return 0;
 }
