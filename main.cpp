@@ -5,11 +5,15 @@ using std::cout;
 int main()
 {
 
-    for (int hashNum = 1; hashNum <= 5; hashNum++)
+    for (int row = 1; row <= 7; row++)
     {
-        cout << "#";
+
+        for (int hashNum = 1; hashNum <= 4 - abs(4 - row); hashNum++)
+        {
+            cout << "#";
+        }
+        cout << "\n";
     }
-    cout << "\n";
 
     return 0;
 }
